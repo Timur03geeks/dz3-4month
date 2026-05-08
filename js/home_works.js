@@ -73,3 +73,38 @@ resetBtn.addEventListener("click", () => {
   timer = null;
   updateTime();
 })
+
+
+const tabs = document.querySelectorAll(".tab_content_item");
+const contents = document.querySelectorAll(".tab_content_items");
+
+let currentTab = 0;
+
+function hideTabs() {
+    contents.forEach((item) => {
+        item.style.display = "none";
+    });
+
+    tabs.forEach((item) => {
+        item.classList.remove("tab_content_item_active");
+    });
+}
+
+function showTab(index) {
+    hideTabs();
+
+    contents[index].style.display = "block";
+    tabs[index].classList.add("tab_content_item_active");
+}
+
+showTab(currentTab);
+
+setInterval(() => {
+    currentTab++;
+
+    if (currentTab >= tabs.length) {
+        currentTab = 0;
+    }
+
+    showTab(currentTab);
+}, 3000);

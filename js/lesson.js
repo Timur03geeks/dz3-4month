@@ -13,3 +13,70 @@ phoneButton.onclick = () => {
     phoneResult.style.color = 'red';
     }
 }
+
+
+// TAB
+const tabContentBlocks = document.querySelectorAll(".tab_content_block");
+const tabParent = document.querySelector(".tab_content_items");
+const tabButtons = document.querySelectorAll(".tab_content_item");
+
+const hideTabBlocks = () => {
+    tabContentBlocks.forEach((block) => {
+        block.style.display = 'none';
+    })
+    tabButtons.forEach((tab) => {
+        tab.classList.remove('tab_content_item_active');
+    
+    })
+}
+
+const showTabBlocks = (i = 0) => {
+    tabContentBlocks[i].style.display = 'block';
+    tabButtons[i].classList.add("tab_content_item_active");
+}
+
+tabParent.onclick = (event) => {
+    if (event.target.classList.contains('tab_content_item')) {
+        tabButtons.forEach((tab, tabIndex) => {
+            if (tab === event.target) {
+                hideTabBlocks();
+                showTabBlocks(tabIndex);
+            }
+        })
+    }
+}
+
+hideTabBlocks();
+showTabBlocks();
+
+
+const tabs = document.querySelectorAll(".tab_content_item");
+const contents = document.querySelectorAll(".tab_content_block");
+
+let currentTab = 0;
+
+function hideTabs() {
+    contents.forEach((item) => {
+        item.style.display = "none";
+    });
+
+    tabs.forEach((item) => {
+        item.classList.remove("tab_content_item_active");
+    });
+}
+
+function showTab(index) {
+    hideTabs();
+    contents[index].style.display = "block";
+    tabs[index].classList.add("tab_content_item_active");
+}
+
+showTab(currentTab);
+
+setInterval(() => {
+    currentTab++;
+    if (currentTab >= tabs.length) {
+        currentTab = 0;
+    }
+    showTab(currentTab);
+}, 3000);
